@@ -189,7 +189,9 @@ function! vimtex#motion#section(type, backwards, visual) abort " {{{1
 endfunction
 
 " Patterns to match section/chapter/...
-let s:re_sec = '\v^\s*\\%(' .. join([
+let s:re_sec = '\v^'
+      \ .. (fnamemodify(b:vimtex.tex, ':e') == 'dtx' ? '\%' : '')
+      \ .. '\s*\\%(' .. join([
       \   '%(sub)?paragraph',
       \   '%(sub)*section',
       \   'chapter',

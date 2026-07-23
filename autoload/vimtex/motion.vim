@@ -213,7 +213,12 @@ function! vimtex#motion#environment(begin, backwards, visual) abort " {{{1
   " Hack to update the jump list so CTRL-o jumps back to the right place
   normal! m`
 
-  let l:re = g:vimtex#re#not_comment . (a:begin ? '\\begin\s*\{' : '\\end\s*\{')
+  let l:re = (
+        \ fnamemodify(b:vimtex.tex, ':e') == 'dtx'
+        \   ? '\v'
+        \   : g:vimtex#re#not_comment
+        \ )
+        \ .. (a:begin ? '\\begin\s*\{' : '\\end\s*\{')
   let l:flags = 'W' . (a:backwards ? 'b' : '')
 
   for l:_ in range(l:count)

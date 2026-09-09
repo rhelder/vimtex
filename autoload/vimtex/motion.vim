@@ -281,7 +281,12 @@ function! vimtex#motion#math(begin, backwards, visual) abort " {{{1
   normal! m`
 
   " Search for math environment group delimiters
-  let l:re = g:vimtex#re#not_comment . (a:begin
+  let l:re = (
+        \ fnamemodify(b:vimtex.tex, ':e') == 'dtx'
+        \   ? '\v'
+        \   : g:vimtex#re#not_comment
+        \ )
+        \ .. (a:begin
         \ ? '%((\\\[)|(\\\()|(\\begin\s*\{)|(\$\$)|(\$))'
         \ : '%((\\\])|(\\\))|(\\end\s*\{)|(\$\$)|(\$))')
 
